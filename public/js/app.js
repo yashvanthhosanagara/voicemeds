@@ -10,8 +10,11 @@ const state = {
   abnormalCount: 0,
   aiSummary: null,
   keySet: true,
-  pendingOrder: null
+  pendingOrder: null,
+  chatLog: []
 };
+
+const sessionId = Math.random().toString(36).slice(2, 10);
 
 /* ---------- Speech ---------- */
 const synth = window.speechSynthesis;
@@ -91,25 +94,42 @@ function handleCommand(said) {
 /* ---------- AI conversation (free-key providers) ---------- */
 async function chatWithAI(message) {
   $('heardLine').textContent = '...';
+  pushBubble('user', message);
+  const thinking = pushBubble('ai', '...');
+  thinking.classList.add('thinking');
   try {
     const res = await fetch('/api/chat', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ message, language: currentLang })
+      body: JSON.stringify({ message, language: currentLang, sessionId })
     });
     const data = await res.json();
     const reply = data && data.reply;
+    thinking.remove();
     if (res.ok && reply) {
       $('heardLine').textContent = reply;
+      pushBubble('ai', reply);
       speak(reply);
     } else {
       toast(t('notUnderstood'));
       speak(t('notUnderstood'));
     }
   } catch {
+    thinking.remove();
     toast(t('notUnderstood'));
     speak(t('notUnderstood'));
   }
+}
+
+function pushBubble(role, text) {
+  const conv = $('conversation');
+  conv.hidden = false;
+  const b = document.createElement('div');
+  b.className = 'bubble ' + role;
+  b.textContent = text;
+  $('convLog').appendChild(b);
+  $('convLog').scrollTop = $('convLog').scrollHeight;
+  return b;
 }
 
 /* ---------- Flow 1: medicines ---------- */
@@ -120,6 +140,7 @@ async function loadMedicines() {
     state.medicines = data.medicines || [];
     state.takenToday = data.takenToday || [];
     renderReminders();
+    renderRing();
   } catch {
     toast('Could not load medicines');
   }
@@ -132,6 +153,15 @@ function nextMedicine() {
   const upcoming = pending.filter((m) => m.time >= now).sort((a, b) => a.time.localeCompare(b.time));
   const overdue = pending.filter((m) => m.time < now).sort((a, b) => a.time.localeCompare(b.time));
   return { next: upcoming[0] || null, overdue: overdue[0] || null, pendingLeft: pending.length };
+}
+
+function renderRing() {
+  const total = state.medicines.length;
+  const pct = total ? Math.round((state.takenToday.length / total) * 100) : 0;
+  $('ringPct').textContent = pct + '%';
+  $('ringSub').textContent = t('today');
+  $('ringFg').style.strokeDashoffset = 264 - (264 * pct) / 100;
+  $('ringFg').style.stroke = pct === 100 ? 'var(--green)' : pct >= 50 ? 'var(--teal)' : 'var(--amber)';
 }
 
 function answerWhichTablet(aloud) {
@@ -178,7 +208,16 @@ function renderReminders() {
     btn.disabled = isTaken;
     btn.onclick = () => markTaken(med.id);
 
-    card.append(name, time, meta, btn);
+    card.append(name, time, meta);
+    if (!isTaken) card.appendChild(btn);
+    else {
+      const done = document.createElement('div');
+      done.className = 'btn-taken';
+      done.style.background = 'var(--line)';
+      done.style.color = 'var(--ink-faint)';
+      done.textContent = t('takenDone');
+      card.appendChild(done);
+    }
     list.appendChild(card);
   }
 }
@@ -192,6 +231,7 @@ async function markTaken(id) {
     });
     state.takenToday.push(id);
     renderReminders();
+    renderRing();
     const med = state.medicines.find((m) => m.id === id);
     speak(`${med.name} — ${t('takenDone')}`);
   } catch {
@@ -387,6 +427,17 @@ function renderTexts() {
   $('cardReport').innerHTML = '<span class="emoji">📋</span>' + t('labReport');
   $('cardReorder').innerHTML = '<span class="emoji">🛒</span>' + t('reorder');
   $('remindersTitle').textContent = t('reminders');
+  $('brandTag').textContent = t('brandTag');
+  $('convTitle').textContent = t('convTitle');
+  $('clearChat').textContent = t('clearChat');
+  $('addMedBtn').textContent = '+ ' + t('addMedicine');
+  $('addTitle').textContent = t('addMedicine');
+  $('addSubmit').textContent = t('saveMedicine');
+  $('lblName').textContent = t('lblName');
+  $('lblDose').textContent = t('lblDose');
+  $('lblTime').textContent = t('lblTime');
+  $('lblPurpose').textContent = t('lblPurpose');
+  $('lblLooks').textContent = t('lblLooks');
   $('reportHeadline').textContent = t('reportTitle');
   $('useSampleBtn').textContent = t('useSample');
   $('uploadLabel').textContent = t('uploadReport');
@@ -400,6 +451,46 @@ function renderTexts() {
 
 /* ---------- Events ---------- */
 $('micBtn').onclick = startListening;
+for (const chip of document.querySelectorAll('.chip')) {
+  chip.onclick = () => chatWithAI(chip.dataset.say);
+}
+$('clearChat').onclick = () => {
+  state.chatLog = [];
+  $('convLog').innerHTML = '';
+  $('conversation').hidden = true;
+  $('heardLine').textContent = '';
+};
+$('addMedBtn').onclick = () => showScreen('add');
+$('addBack').onclick = () => showScreen('main');
+
+$('addForm').onsubmit = async (e) => {
+  e.preventDefault();
+  try {
+    const res = await fetch('/api/medicines/add', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: $('fName').value,
+        dose: $('fDose').value || '1 tablet',
+        time: $('fTime').value,
+        purpose: $('fPurpose').value,
+        appearance: $('fLooks').value
+      })
+    });
+    const data = await res.json();
+    if (!res.ok) { toast(data.error || 'Error'); return; }
+    state.medicines.push(data.medicine);
+    $('addForm').reset();
+    $('fTime').value = '08:00';
+    showScreen('main');
+    renderReminders();
+    renderRing();
+    speak(data.medicine.name + ' — ' + t('savedOk'));
+    toast(data.medicine.name + ' ✓');
+  } catch {
+    toast('Could not save');
+  }
+};
 $('cardWhich').onclick = () => { showScreen('main'); answerWhichTablet(true); };
 $('cardReport').onclick = openReport;
 $('cardReorder').onclick = () => openReorder();

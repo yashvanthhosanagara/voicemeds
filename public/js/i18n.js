@@ -45,7 +45,19 @@ const I18N = {
     micNotSupported: 'Sorry, this browser does not support voice input. Please use Chrome.',
     medNotFound: 'Sorry, I could not find that medicine.',
     cancel: 'Back',
-    langName: 'English'
+    langName: 'English',
+    brandTag: 'Voice health companion',
+    today: 'Today',
+    convTitle: 'Your conversation',
+    clearChat: 'Clear',
+    addMedicine: 'Add medicine',
+    saveMedicine: 'Save medicine',
+    lblName: 'Medicine name',
+    lblDose: 'Dose (e.g. 1 tablet)',
+    lblTime: 'Time',
+    lblPurpose: 'What it is for',
+    lblLooks: 'What it looks like',
+    savedOk: 'saved. I will remind you.'
   },
 
   'hi-IN': {
@@ -90,7 +102,19 @@ const I18N = {
     micNotSupported: 'क्षमा करें, यह ब्राउज़र आवाज़ सुनने की सुविधा नहीं देता। कृपया Chrome इस्तेमाल करें।',
     medNotFound: 'क्षमा करें, यह दवा नहीं मिली।',
     cancel: 'वापस',
-    langName: 'हिंदी'
+    langName: 'हिंदी',
+    brandTag: 'आवाज़ से सेहत का साथी',
+    today: 'आज',
+    convTitle: 'आपकी बातचीत',
+    clearChat: 'साफ़ करें',
+    addMedicine: 'दवा जोड़ें',
+    saveMedicine: 'दवा सेव करें',
+    lblName: 'दवा का नाम',
+    lblDose: 'खुराक (जैसे 1 गोली)',
+    lblTime: 'समय',
+    lblPurpose: 'किस लिए है',
+    lblLooks: 'कैसी दिखती है',
+    savedOk: 'सेव हो गई। मैं याद दिलाऊँगा।'
   },
 
   'kn-IN': {
@@ -135,7 +159,19 @@ const I18N = {
     micNotSupported: 'ಕ್ಷಮಿಸಿ, ಈ ಬ್ರೌಸರ್ ಧ್ವನಿ ಬೆಂಬಲಿಸುವುದಿಲ್ಲ. Chrome ಬಳಸಿ.',
     medNotFound: 'ಕ್ಷಮಿಸಿ, ಆ ಔಷಧಿ ಸಿಗಲಿಲ್ಲ.',
     cancel: 'ಹಿಂದೆ',
-    langName: 'ಕನ್ನಡ'
+    langName: 'ಕನ್ನಡ',
+    brandTag: 'ಧ್ವನಿ ಆರೋಗ್ಯ ಸಂಗಾತಿ',
+    today: 'ಇಂದು',
+    convTitle: 'ನಿಮ್ಮ ಸಂಭಾಷಣೆ',
+    clearChat: 'ಅಳಿಸಿ',
+    addMedicine: 'ಔಷಧಿ ಸೇರಿಸಿ',
+    saveMedicine: 'ಉಳಿಸಿ',
+    lblName: 'ಔಷಧಿಯ ಹೆಸರು',
+    lblDose: 'ಡೋಸ್ (ಉದಾ. 1 ಮಾತ್ರೆ)',
+    lblTime: 'ಸಮಯ',
+    lblPurpose: 'ಯಾವುದಕ್ಕೆ',
+    lblLooks: 'ಹೇಗೆ ಕಾಣುತ್ತದೆ',
+    savedOk: 'ಉಳಿಸಲಾಗಿದೆ. ನಾನು ನೆನಪಿಸುತ್ತೇನೆ.'
   },
 
   'ta-IN': {
@@ -180,7 +216,19 @@ const I18N = {
     micNotSupported: 'மன்னிக்கவும், இந்த உலாவியில் குரல் வசதி இல்லை. Chrome பயன்படுத்துங்கள்.',
     medNotFound: 'மன்னிக்கவும், அந்த மருந்து கிடைக்கவில்லை.',
     cancel: 'பின்செல்',
-    langName: 'தமிழ்'
+    langName: 'தமிழ்',
+    brandTag: 'குரல் உடல்நல தோழர்',
+    today: 'இன்று',
+    convTitle: 'உங்கள் உரையாடல்',
+    clearChat: 'அழி',
+    addMedicine: 'மருந்து சேர்',
+    saveMedicine: 'சேமி',
+    lblName: 'மருந்தின் பெயர்',
+    lblDose: 'அளவு (எ.கா. 1 மாத்திரை)',
+    lblTime: 'நேரம்',
+    lblPurpose: 'எதற்காக',
+    lblLooks: 'எப்படி இருக்கும்',
+    savedOk: 'சேமிக்கப்பட்டது. நான் நினைவூட்டுவேன்.'
   },
 
   'mr-IN': {
@@ -225,7 +273,19 @@ const I18N = {
     micNotSupported: 'क्षमस्व, या ब्राउझरमध्ये आवाजाची सुविधा नाही. कृपया Chrome वापरा.',
     medNotFound: 'क्षमस्व, हे औषध सापडले नाही.',
     cancel: 'मागे',
-    langName: 'मराठी'
+    langName: 'मराठी',
+    brandTag: 'आवाज़ स्वास्थ्य सोबती',
+    today: 'आज',
+    convTitle: 'तुमची संवाद',
+    clearChat: 'पुसा',
+    addMedicine: 'औषध जोडा',
+    saveMedicine: 'जतन करा',
+    lblName: 'औषधाचे नाव',
+    lblDose: 'मात्रा (उदा. 1 गोळी)',
+    lblTime: 'वेळ',
+    lblPurpose: 'कशासाठी',
+    lblLooks: 'कसे दिसते',
+    savedOk: 'जतन झाले. मी आठवण करून देईन.'
   }
 };
 

@@ -2,15 +2,25 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <title>VoiceMeds — Your Voice Health Helper</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VoiceMeds — Voice Health Companion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/css/style.css" />
 </head>
 <body>
   <header class="topbar">
     <div class="brand">
-      <span class="brand-dot" aria-hidden="true"></span>
-      <span class="brand-name">VoiceMeds</span>
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 12h4l2-6 4 12 2-6h6" />
+        </svg>
+      </span>
+      <div class="brand-text">
+        <span class="brand-name">VoiceMeds</span>
+        <span class="brand-tag" id="brandTag"></span>
+      </div>
     </div>
     <div class="lang-switch" id="langSwitch" role="group" aria-label="Language">
       <button class="lang-btn" data-lang="en-IN">EN</button>
@@ -22,20 +32,47 @@
   </header>
 
   <main class="screen" id="mainScreen">
-    <h1 class="headline" id="headline"></h1>
-    <p class="subline" id="subline"></p>
+    <div class="hero">
+      <div class="hero-text">
+        <h1 class="headline" id="headline"></h1>
+        <p class="subline" id="subline"></p>
+      </div>
+      <div class="adherence-ring" id="adherenceRing" title="">
+        <svg viewBox="0 0 100 100" width="88" height="88">
+          <circle cx="50" cy="50" r="42" class="ring-bg" />
+          <circle cx="50" cy="50" r="42" class="ring-fg" id="ringFg" />
+        </svg>
+        <div class="ring-label"><strong id="ringPct">0%</strong><span id="ringSub"></span></div>
+      </div>
+    </div>
 
-    <button class="mic-huge" id="micBtn" aria-live="polite">
-      <svg class="mic-icon" viewBox="0 0 24 24" width="72" height="72" fill="none"
-           stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="9" y="2" width="6" height="12" rx="3" />
-        <path d="M5 10a7 7 0 0 0 14 0" />
-        <path d="M12 19v3" />
-      </svg>
-      <span id="micLabel">Tap to speak</span>
-    </button>
-    <p class="heard" id="heardLine" aria-live="polite"></p>
-    <p class="ai-note" id="aiKeyNote" hidden></p>
+    <div class="mic-zone">
+      <button class="mic-huge" id="micBtn" aria-live="polite">
+        <span class="mic-pulse" aria-hidden="true"></span>
+        <svg class="mic-icon" viewBox="0 0 24 24" width="72" height="72" fill="none"
+             stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="9" y="2" width="6" height="12" rx="3" />
+          <path d="M5 10a7 7 0 0 0 14 0" />
+          <path d="M12 19v3" />
+        </svg>
+        <span id="micLabel">Tap to speak</span>
+      </button>
+      <p class="heard" id="heardLine" aria-live="polite"></p>
+      <p class="ai-note" id="aiKeyNote" hidden></p>
+      <div class="chips">
+        <button class="chip" data-say="What is a normal BP for a man?">BP?</button>
+        <button class="chip" data-say="What should I eat to lower my sugar?">Sugar diet?</button>
+        <button class="chip" data-say="Why do I feel dizzy sometimes?">Dizziness?</button>
+      </div>
+    </div>
+
+    <div class="conversation" id="conversation" hidden>
+      <div class="conversation-head">
+        <h2 id="convTitle"></h2>
+        <button class="btn-ghost" id="clearChat"></button>
+      </div>
+      <div class="conv-log" id="convLog" aria-live="polite"></div>
+    </div>
 
     <div class="quick-cards">
       <button class="card" data-action="which" id="cardWhich"></button>
@@ -44,15 +81,32 @@
     </div>
 
     <section class="section" id="remindersSection">
-      <h2 id="remindersTitle"></h2>
+      <div class="section-head">
+        <h2 id="remindersTitle"></h2>
+        <button class="btn-ghost" id="addMedBtn"></button>
+      </div>
       <div id="reminderList" class="reminder-list"></div>
     </section>
   </main>
 
+  <!-- Add medicine -->
+  <main class="screen hidden" id="addScreen">
+    <button class="btn-secondary" id="addBack">←</button>
+    <h1 class="headline left" id="addTitle"></h1>
+    <form id="addForm" class="add-form">
+      <label><span id="lblName"></span><input id="fName" required maxlength="80" autocomplete="off" /></label>
+      <label><span id="lblDose"></span><input id="fDose" maxlength="40" autocomplete="off" /></label>
+      <label><span id="lblTime"></span><input id="fTime" type="time" required value="08:00" /></label>
+      <label><span id="lblPurpose"></span><input id="fPurpose" maxlength="80" autocomplete="off" /></label>
+      <label><span id="lblLooks"></span><input id="fLooks" maxlength="120" autocomplete="off" /></label>
+      <button class="btn-primary" type="submit" id="addSubmit"></button>
+    </form>
+  </main>
+
   <!-- Lab report flow -->
   <main class="screen hidden" id="reportScreen">
-    <h1 class="headline" id="reportHeadline"></h1>
     <button class="btn-secondary" id="reportBack">←</button>
+    <h1 class="headline left" id="reportHeadline"></h1>
 
     <div class="report-actions">
       <button class="card tall" id="useSampleBtn"></button>
@@ -69,8 +123,8 @@
 
   <!-- Reorder flow -->
   <main class="screen hidden" id="orderScreen">
-    <h1 class="headline" id="orderHeadline"></h1>
     <button class="btn-secondary" id="orderBack">←</button>
+    <h1 class="headline left" id="orderHeadline"></h1>
     <div id="orderBody"></div>
   </main>
 
