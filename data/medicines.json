@@ -18,7 +18,7 @@
       "time": "08:30",
       "appearance": "white round tablet with a line across",
       "afterFood": true,
-      "currentStrip": 5
+      "currentStrip": 4
     },
     {
       "id": "med-3",
@@ -56,6 +56,12 @@
     },
     {
       "medicineId": "med-3",
+      "date": "2026-11-30",
+      "time": "11:20 pm",
+      "status": "taken"
+    },
+    {
+      "medicineId": "med-2",
       "date": "2026-11-30",
       "time": "11:20 pm",
       "status": "taken"
