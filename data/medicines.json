@@ -8,7 +8,7 @@
       "time": "08:00",
       "appearance": "small white oval tablet",
       "afterFood": true,
-      "currentStrip": 12
+      "currentStrip": 11
     },
     {
       "id": "med-2",
@@ -41,7 +41,14 @@
       "currentStrip": 7
     }
   ],
-  "adherence": [],
+  "adherence": [
+    {
+      "medicineId": "med-1",
+      "date": "2026-11-30",
+      "time": "11:15 pm",
+      "status": "taken"
+    }
+  ],
   "pharmacy": {
     "name": "Seva Medicals",
     "address": "12, MG Road, Bengaluru 560001",
