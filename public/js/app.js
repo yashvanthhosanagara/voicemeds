@@ -84,6 +84,29 @@ function handleCommand(said) {
   } else if (intent === 'order') {
     openReorder(said);
   } else {
+    chatWithAI(said);
+  }
+}
+
+/* ---------- AI conversation (free-key providers) ---------- */
+async function chatWithAI(message) {
+  $('heardLine').textContent = '...';
+  try {
+    const res = await fetch('/api/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message, language: currentLang })
+    });
+    const data = await res.json();
+    const reply = data && data.reply;
+    if (res.ok && reply) {
+      $('heardLine').textContent = reply;
+      speak(reply);
+    } else {
+      toast(t('notUnderstood'));
+      speak(t('notUnderstood'));
+    }
+  } catch {
     toast(t('notUnderstood'));
     speak(t('notUnderstood'));
   }
@@ -406,7 +429,7 @@ for (const btn of document.querySelectorAll('.lang-btn')) {
 
 /* ---------- Init ---------- */
 fetch('/api/health').then((r) => r.json()).then((h) => {
-  if (!h.aiSummaries) {
+  if (h.ok && !h.aiSummaries) {
     const note = $('aiKeyNote');
     note.hidden = false;
     note.textContent = t('keyNotSetShort');

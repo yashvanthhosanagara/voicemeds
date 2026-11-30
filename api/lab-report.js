@@ -1,4 +1,6 @@
 const express = require('express');
+const { chat, activeProvider } = require('../ai/ai-client');
+
 const router = express.Router();
 
 // Rule-based normal ranges (units: mg/dL for sugar/cholesterol, g/dL for haemoglobin, % for HbA1c, mmHg for BP)
@@ -65,31 +67,20 @@ function applyRules(values) {
   });
 }
 
-// Simple optional OpenAI call for a richer summary. Falls back silently on any error.
-async function aiSummary(values, flagged) {
-  if (!process.env.OPENAI_API_KEY) return null;
-  try {
-    const res = await fetch('https://api.openai.com/v1/chat/completions', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${process.env.OPENAI_API_KEY}`
-      },
-      body: JSON.stringify({
-        model: 'gpt-4o-mini',
-        messages: [
-          { role: 'system', content: 'You explain blood test reports to elderly Indian patients in very simple words, 3 short sentences max, warm tone. Never diagnose; always advise meeting the doctor for abnormal values.' },
-          { role: 'user', content: `Values: ${JSON.stringify(values)}. Flagged: ${JSON.stringify(flagged)}.` }
-        ],
-        max_tokens: 150
-      })
-    });
-    if (!res.ok) return null;
-    const json = await res.json();
-    return json.choices && json.choices[0] ? json.choices[0].message.content : null;
-  } catch {
-    return null;
-  }
+// AI-written summary via any configured free provider. Falls back silently on any error.
+async function aiSummary(values, flagged, language) {
+  if (!activeProvider()) return null;
+  const result = await chat([
+    {
+      role: 'system',
+      content:
+        'You explain blood test reports to elderly Indian patients in very simple words, 3 short sentences max, warm tone. ' +
+        `Reply in the language matching this locale: ${language || 'en-IN'}. ` +
+        'Never diagnose; always advise meeting the doctor for abnormal values.'
+    },
+    { role: 'user', content: `Values: ${JSON.stringify(values)}. Flagged: ${JSON.stringify(flagged)}.` }
+  ], { maxTokens: 150, temperature: 0.5 });
+  return result.text ? result.text.trim() : null;
 }
 
 router.post('/analyze', async (req, res) => {
@@ -121,11 +112,11 @@ router.post('/analyze', async (req, res) => {
   const flagged = applyRules(values);
   const abnormal = flagged.filter((f) => f.status !== 'normal');
 
-  const ai = await aiSummary(values, abnormal);
+  const ai = await aiSummary(values, abnormal, req.body && req.body.language);
   res.json({
     ok: true,
     usedSample,
-    keySet: Boolean(process.env.OPENAI_API_KEY),
+    keySet: Boolean(activeProvider()),
     aiSummary: ai,
     values: flagged,
     abnormalCount: abnormal.length

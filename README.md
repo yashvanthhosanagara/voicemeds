@@ -4,7 +4,8 @@ VoiceMeds is a voice-driven medicine and health helper designed for people aged 
 living alone in India. Everything is driven by one huge microphone button: tap it,
 speak in your language, and the app answers by speaking back.
 
-Runs with **zero secret keys** — the optional OpenAI key only adds richer lab summaries.
+Runs with **zero secret keys** — a free AI key (Groq or Gemini) only adds open conversation
+and richer lab summaries.
 
 ## Features
 
@@ -38,6 +39,20 @@ npm start
 
 Then open **http://localhost:3000**.
 
+## Add free AI (optional)
+
+VoiceMeds talks back with rule-based answers even with no keys. To make it a real
+conversational assistant (say anything, it understands and replies in your language):
+
+1. Get a **free** key from [Groq](https://console.groq.com/keys) (recommended) or
+   [Google AI Studio](https://aistudio.google.com/app/apikey) — no credit card needed.
+2. Copy `.env.example` to `.env` and paste the key under `GROQ_API_KEY` or `GEMINI_API_KEY`.
+3. Restart (`docker compose up --build` again, or `npm start`).
+
+With a key set, anything you say that is not a medicine command goes to the AI, which
+knows your medicine list and replies in the selected language. Lab summaries also become
+richer.
+
 ## Voice input note
 
 Voice recognition uses the browser Web Speech API, which needs **Chrome** (or another
@@ -55,7 +70,8 @@ all modern browsers. All three flows also work by touch if the mic is unavailabl
 | `/api/lab-report/analyze` | POST | Rule-based (and optional AI) lab report explainer |
 | `/api/reorder/match` | POST | Match a spoken phrase to a medicine |
 | `/api/reorder/place` | POST | Place mock pharmacy order + WhatsApp confirmation |
-| `/api/health` | GET | Health check, reports whether the AI key is set |
+| `/api/chat` | POST | Free-form AI conversation (needs a free AI key) |
+| `/api/health` | GET | Health check, reports which AI provider (if any) is active |
 
 ## Project layout
 
