@@ -38,7 +38,7 @@
       "time": "14:00",
       "appearance": "large beige round tablet",
       "afterFood": true,
-      "currentStrip": 7
+      "currentStrip": 6
     }
   ],
   "adherence": [
@@ -46,6 +46,12 @@
       "medicineId": "med-1",
       "date": "2026-11-30",
       "time": "11:15 pm",
+      "status": "taken"
+    },
+    {
+      "medicineId": "med-4",
+      "date": "2026-11-30",
+      "time": "11:20 pm",
       "status": "taken"
     }
   ],
