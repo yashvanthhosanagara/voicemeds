@@ -1,0 +1,54 @@
+{
+  "medicines": [
+    {
+      "id": "med-1",
+      "name": "Telmisartan 40mg",
+      "purpose": "high blood pressure",
+      "dose": "1 tablet",
+      "time": "08:00",
+      "appearance": "small white oval tablet",
+      "afterFood": true,
+      "currentStrip": 12
+    },
+    {
+      "id": "med-2",
+      "name": "Metformin 500mg",
+      "purpose": "diabetes",
+      "dose": "1 tablet",
+      "time": "08:30",
+      "appearance": "white round tablet with a line across",
+      "afterFood": true,
+      "currentStrip": 5
+    },
+    {
+      "id": "med-3",
+      "name": "Atorvastatin 10mg",
+      "purpose": "cholesterol",
+      "dose": "1 tablet",
+      "time": "21:00",
+      "appearance": "small pink oval tablet",
+      "afterFood": false,
+      "currentStrip": 9
+    },
+    {
+      "id": "med-4",
+      "name": "Calcium + Vitamin D3",
+      "purpose": "bone strength",
+      "dose": "1 tablet",
+      "time": "14:00",
+      "appearance": "large beige round tablet",
+      "afterFood": true,
+      "currentStrip": 7
+    }
+  ],
+  "adherence": [],
+  "pharmacy": {
+    "name": "Seva Medicals",
+    "address": "12, MG Road, Bengaluru 560001",
+    "phone": "+91-98765-00000"
+  },
+  "familyContact": {
+    "name": "Anita (daughter)",
+    "whatsapp": "+91-98450-11111"
+  }
+}

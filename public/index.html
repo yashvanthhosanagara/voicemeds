@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>VoiceMeds — Your Voice Health Helper</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span class="brand-name">VoiceMeds</span>
+    </div>
+    <div class="lang-switch" id="langSwitch" role="group" aria-label="Language">
+      <button class="lang-btn" data-lang="en-IN">EN</button>
+      <button class="lang-btn" data-lang="hi-IN">हिं</button>
+      <button class="lang-btn" data-lang="kn-IN">ಕ</button>
+      <button class="lang-btn" data-lang="ta-IN">த</button>
+      <button class="lang-btn" data-lang="mr-IN">म</button>
+    </div>
+  </header>
+
+  <main class="screen" id="mainScreen">
+    <h1 class="headline" id="headline"></h1>
+    <p class="subline" id="subline"></p>
+
+    <button class="mic-huge" id="micBtn" aria-live="polite">
+      <svg class="mic-icon" viewBox="0 0 24 24" width="72" height="72" fill="none"
+           stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="9" y="2" width="6" height="12" rx="3" />
+        <path d="M5 10a7 7 0 0 0 14 0" />
+        <path d="M12 19v3" />
+      </svg>
+      <span id="micLabel">Tap to speak</span>
+    </button>
+    <p class="heard" id="heardLine" aria-live="polite"></p>
+    <p class="ai-note" id="aiKeyNote" hidden></p>
+
+    <div class="quick-cards">
+      <button class="card" data-action="which" id="cardWhich"></button>
+      <button class="card" data-action="report" id="cardReport"></button>
+      <button class="card" data-action="reorder" id="cardReorder"></button>
+    </div>
+
+    <section class="section" id="remindersSection">
+      <h2 id="remindersTitle"></h2>
+      <div id="reminderList" class="reminder-list"></div>
+    </section>
+  </main>
+
+  <!-- Lab report flow -->
+  <main class="screen hidden" id="reportScreen">
+    <h1 class="headline" id="reportHeadline"></h1>
+    <button class="btn-secondary" id="reportBack">←</button>
+
+    <div class="report-actions">
+      <button class="card tall" id="useSampleBtn"></button>
+      <label class="card tall" for="reportFile" id="uploadLabel"></label>
+      <input type="file" id="reportFile" accept=".txt,.pdf,text/plain,application/pdf" hidden />
+    </div>
+
+    <section id="reportResult" class="hidden">
+      <h2 id="reportValuesTitle"></h2>
+      <div id="reportTable" class="report-table"></div>
+      <div class="summary-box" id="summaryBox" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <!-- Reorder flow -->
+  <main class="screen hidden" id="orderScreen">
+    <h1 class="headline" id="orderHeadline"></h1>
+    <button class="btn-secondary" id="orderBack">←</button>
+    <div id="orderBody"></div>
+  </main>
+
+  <div class="toast" id="toast" hidden></div>
+  <script src="/js/i18n.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
