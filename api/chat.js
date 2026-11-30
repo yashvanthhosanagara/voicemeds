@@ -2,6 +2,7 @@ const express = require('express');
 const fs = require('fs');
 const path = require('path');
 const { chat, activeProvider } = require('../ai/ai-client');
+const { offlineAnswer } = require('../ai/offline-kb');
 
 const router = express.Router();
 const DATA_FILE = path.join(__dirname, '..', 'data', 'medicines.json');
@@ -30,19 +31,23 @@ function medicineContext() {
 // knowledge (normal ranges, symptoms, diet, exercise, conditions), plus the
 // user's medicine list for personalised context.
 router.post('/', async (req, res) => {
-  if (!activeProvider()) {
-    return res.status(503).json({
-      error: 'no-key',
-      message: 'No AI key is set. Add a free GROQ_API_KEY or GEMINI_API_KEY to .env and restart.'
-    });
-  }
-
   const message = String((req.body && req.body.message) || '').slice(0, 1000);
   if (!message.trim()) return res.status(400).json({ error: 'empty' });
 
   const language = String((req.body && req.body.language) || 'en-IN');
   const sessionId = String((req.body && req.body.sessionId) || 'default');
   const key = language + ':' + sessionId;
+
+  // No AI key: answer from the offline knowledge base so common health
+  // questions still get a real, safe answer instead of an apology.
+  if (!activeProvider()) {
+    const offline = offlineAnswer(message, language);
+    if (offline) return res.json({ ok: true, reply: offline, provider: 'offline-kb' });
+    return res.status(503).json({
+      error: 'no-key',
+      message: 'No AI key is set. Add a free GROQ_API_KEY or GEMINI_API_KEY to .env to unlock full answers.'
+    });
+  }
 
   if (!conversations.has(key)) {
     conversations.set(key, []);

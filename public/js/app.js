@@ -104,20 +104,23 @@ async function chatWithAI(message) {
       body: JSON.stringify({ message, language: currentLang, sessionId })
     });
     const data = await res.json();
-    const reply = data && data.reply;
     thinking.remove();
+    const reply = data && data.reply;
     if (res.ok && reply) {
       $('heardLine').textContent = reply;
       pushBubble('ai', reply);
       speak(reply);
+    } else if (res.status === 503) {
+      toast(t('needKeyFull'));
+      speak(t('needKeyFull'));
     } else {
-      toast(t('notUnderstood'));
-      speak(t('notUnderstood'));
+      toast(t('aiBusy'));
+      speak(t('aiBusy'));
     }
   } catch {
     thinking.remove();
-    toast(t('notUnderstood'));
-    speak(t('notUnderstood'));
+    toast(t('aiBusy'));
+    speak(t('aiBusy'));
   }
 }
 

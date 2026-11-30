@@ -57,7 +57,9 @@ const I18N = {
     lblTime: 'Time',
     lblPurpose: 'What it is for',
     lblLooks: 'What it looks like',
-    savedOk: 'saved. I will remind you.'
+    savedOk: 'saved. I will remind you.',
+    needKeyFull: 'I can answer simple health questions myself. For full answers to every question, add a free AI key — see the README.',
+    aiBusy: 'The health assistant is busy right now. Please ask me again in a moment.'
   },
 
   'hi-IN': {
@@ -114,7 +116,9 @@ const I18N = {
     lblTime: 'समय',
     lblPurpose: 'किस लिए है',
     lblLooks: 'कैसी दिखती है',
-    savedOk: 'सेव हो गई। मैं याद दिलाऊँगा।'
+    savedOk: 'सेव हो गई। मैं याद दिलाऊँगा।',
+    needKeyFull: 'मैं सरल सवालों के जवाब खुद दे सकता हूँ। हर सवाल के पूरे जवाब के लिए मुफ़्त AI कुंजी जोड़ें — README में तरीका है।',
+    aiBusy: 'स्वास्थ्य सहायक अभी व्यस्त है। कृपया थोड़ी देर में फिर पूछें।'
   },
 
   'kn-IN': {
@@ -171,7 +175,9 @@ const I18N = {
     lblTime: 'ಸಮಯ',
     lblPurpose: 'ಯಾವುದಕ್ಕೆ',
     lblLooks: 'ಹೇಗೆ ಕಾಣುತ್ತದೆ',
-    savedOk: 'ಉಳಿಸಲಾಗಿದೆ. ನಾನು ನೆನಪಿಸುತ್ತೇನೆ.'
+    savedOk: 'ಉಳಿಸಲಾಗಿದೆ. ನಾನು ನೆನಪಿಸುತ್ತೇನೆ.',
+    needKeyFull: 'ಸರಳ ಪ್ರಶ್ನೆಗಳಿಗೆ ನಾನೇ ಉತ್ತರಿಸಬಲ್ಲೆ. ಎಲ್ಲಾ ಪ್ರಶ್ನೆಗಳ ಪೂರ್ಣ ಉತ್ತರಕ್ಕೆ ಉಚಿತ AI ಕೀ ಸೇರಿಸಿ — README ನೋಡಿ.',
+    aiBusy: 'ಆರೋಗ್ಯ ಸಹಾಯಕ ಈಗ ಕಾರ್ಯನಿರತನಾಗಿದ್ದಾನೆ. ಸ್ವಲ್ಪ ಸಮಯದ ನಂತರ ಕೇಳಿ.'
   },
 
   'ta-IN': {
@@ -228,7 +234,9 @@ const I18N = {
     lblTime: 'நேரம்',
     lblPurpose: 'எதற்காக',
     lblLooks: 'எப்படி இருக்கும்',
-    savedOk: 'சேமிக்கப்பட்டது. நான் நினைவூட்டுவேன்.'
+    savedOk: 'சேமிக்கப்பட்டது. நான் நினைவூட்டுவேன்.',
+    needKeyFull: 'எளிய கேள்விகளுக்கு நானே பதில் சொல்லமுடியும். எல்லா கேள்விகளுக்கும் முழு பதிலுக்கு இலவச AI கீ சேர்க்கவும் — README பாருங்கள்.',
+    aiBusy: 'சுகாதார உதவியாளர் இப்போது பிசியாக இருக்கிறார். கொஞ்சம் கழித்து கேளுங்கள்.'
   },
 
   'mr-IN': {
@@ -285,7 +293,9 @@ const I18N = {
     lblTime: 'वेळ',
     lblPurpose: 'कशासाठी',
     lblLooks: 'कसे दिसते',
-    savedOk: 'जतन झाले. मी आठवण करून देईन.'
+    savedOk: 'जतन झाले. मी आठवण करून देईन.',
+    needKeyFull: 'मी सोप्या प्रश्नांची उत्तरे स्वतः देऊ शकतो. प्रत्येक प्रश्नाची पूर्ण उत्तरांसाठी मोफत AI की जोडा — README पहा.',
+    aiBusy: 'आरोग्य मदतनीस आता व्यस्त आहे. कृपया थोड्या वेळाने विचारा.'
   }
 };
 

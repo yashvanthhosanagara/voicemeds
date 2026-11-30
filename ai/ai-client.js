@@ -15,7 +15,7 @@ function activeProvider() {
 }
 
 const DEFAULT_MODEL = {
-  groq: 'llama-3.1-8b-instant',
+  groq: 'llama-3.3-70b-versatile',
   openai: 'gpt-4o-mini'
 };
 
@@ -25,7 +25,7 @@ async function chat(messages, opts = {}) {
   const provider = activeProvider();
   if (!provider) return { error: 'no-key' };
 
-  const maxTokens = opts.maxTokens || 200;
+  const maxTokens = opts.maxTokens || 400;
   try {
     if (provider === 'gemini') {
       const model = opts.model || 'gemini-2.0-flash';
