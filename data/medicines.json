@@ -28,7 +28,7 @@
       "time": "21:00",
       "appearance": "small pink oval tablet",
       "afterFood": false,
-      "currentStrip": 9
+      "currentStrip": 8
     },
     {
       "id": "med-4",
@@ -50,6 +50,12 @@
     },
     {
       "medicineId": "med-4",
+      "date": "2026-11-30",
+      "time": "11:20 pm",
+      "status": "taken"
+    },
+    {
+      "medicineId": "med-3",
       "date": "2026-11-30",
       "time": "11:20 pm",
       "status": "taken"
